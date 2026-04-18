@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auditor Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-body">
+<div class="app-shell">
+    <div th:replace="~{fragments :: topbar('Auditor Dashboard', ${currentUser})}"></div>
+    <div class="two-col">
+        <section class="glass panel">
+            <h3>System Audit Activity</h3>
+            <div class="timeline">
+                <div class="timeline-item" th:each="log : ${auditLogs}">
+                    <strong th:text="${log.action}"></strong>
+                    <p th:text="${log.details}"></p>
+                    <small th:text="${log.actor + ' • ' + #temporals.format(log.createdAt, 'dd MMM yyyy HH:mm')}"></small>
+                </div>
+            </div>
+        </section>
+        <section class="glass panel">
+            <h3>Recent Ballot Events</h3>
+            <div class="mini-list">
+                <div class="list-item" th:each="vote : ${recentVotes}">
+                    <div>
+                        <strong th:text="${vote.election.title}"></strong>
+                        <p th:text="${vote.candidate.name}"></p>
+                    </div>
+                    <small th:text="${#temporals.format(vote.castAt, 'dd MMM yyyy HH:mm')}"></small>
+                </div>
+            </div>
+            <a class="primary-btn" th:href="@{/audit}">Full Audit View</a>
+        </section>
+    </div>
+</div>
+</body>
+</html>

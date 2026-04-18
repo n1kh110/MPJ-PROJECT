@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-body">
+<div class="app-shell">
+    <div th:replace="~{fragments :: topbar('Admin Dashboard', ${currentUser})}"></div>
+    <div class="stats-grid">
+        <div class="stat-card glass"><span>Total Users</span><strong th:text="${totalUsers}">0</strong></div>
+        <div class="stat-card glass"><span>Active Elections</span><strong th:text="${#lists.size(elections)}">0</strong></div>
+        <div class="stat-card glass"><span>Recent Votes</span><strong th:text="${#lists.size(recentVotes)}">0</strong></div>
+    </div>
+    <div class="two-col">
+        <section class="glass panel">
+            <div class="section-head">
+                <h3>Platform Controls</h3>
+                <a class="primary-btn" th:href="@{/admin/manage}">Open Admin Console</a>
+            </div>
+            <p class="muted">Manage voters, create elections, add candidates, and change poll states.</p>
+            <div class="mini-list">
+                <div th:each="election : ${elections}" class="list-item">
+                    <div>
+                        <strong th:text="${election.title}">Election</strong>
+                        <p th:text="${election.description}">Description</p>
+                    </div>
+                    <span class="badge" th:text="${election.status}">STATUS</span>
+                </div>
+            </div>
+        </section>
+        <section class="glass panel">
+            <h3>Recent Audit Trail</h3>
+            <div class="timeline">
+                <div class="timeline-item" th:each="log : ${auditLogs}">
+                    <strong th:text="${log.action}">ACTION</strong>
+                    <p th:text="${log.details}">details</p>
+                    <small th:text="${#temporals.format(log.createdAt, 'dd MMM yyyy HH:mm')}">date</small>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit Logs</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-body">
+<div class="app-shell narrow">
+    <header class="topbar glass">
+        <div>
+            <p class="eyebrow">Audit Center</p>
+            <h2>System Activity Logs</h2>
+        </div>
+        <a class="secondary-btn" th:href="@{/dashboard}">Back</a>
+    </header>
+    <section class="glass panel">
+        <div class="timeline">
+            <div class="timeline-item" th:each="log : ${auditLogs}">
+                <strong th:text="${log.action}"></strong>
+                <p th:text="${log.details}"></p>
+                <small th:text="${log.actor + ' • ' + #temporals.format(log.createdAt, 'dd MMM yyyy HH:mm')}"></small>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

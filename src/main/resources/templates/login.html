@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureVote MVP | Login</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="auth-body">
+<div class="auth-shell">
+    <div class="hero-card glass">
+        <p class="eyebrow">Java MVP • Spring Boot • Role-based Access</p>
+        <h1>SecureVote</h1>
+        <p class="muted">A polished voting MVP with admin control, audit trail, multiple logins, and cloud-ready deployment.</p>
+        <div class="feature-grid">
+            <div><strong>Admin</strong><span>Create elections, users, and monitor logs</span></div>
+            <div><strong>Voter</strong><span>Secure one-vote workflow and live results</span></div>
+            <div><strong>Auditor</strong><span>Independent review of system activity</span></div>
+        </div>
+        <div class="demo-box">
+            <p><strong>Demo Accounts</strong></p>
+            <p>admin / admin123</p>
+            <p>rahul / voter123</p>
+            <p>auditor / audit123</p>
+        </div>
+    </div>
+<form class="login-card glass" method="post" th:action="@{/login}">
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+    <h2>Welcome back</h2>
+    <p class="muted">Sign in to access your dashboard.</p>
+
+    <div th:if="${param.error}" class="alert error">Invalid credentials or disabled account.</div>
+    <div th:if="${param.logout}" class="alert success">You have been logged out.</div>
+
+    <label>Username
+        <input type="text" name="username" placeholder="Enter username" required>
+    </label>
+    <label>Password
+        <input type="password" name="password" placeholder="Enter password" required>
+    </label>
+    <button type="submit" class="primary-btn">Login</button>
+</form>
+</div>
+</body>
+</html>

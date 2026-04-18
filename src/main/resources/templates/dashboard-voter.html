@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voter Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-body">
+<div class="app-shell">
+    <div th:replace="~{fragments :: topbar('Voter Dashboard', ${currentUser})}"></div>
+    <div th:if="${success}" class="alert success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert error" th:text="${error}"></div>
+    <div class="hero-banner glass">
+        <div>
+            <p class="eyebrow">Hello, <span th:text="${currentUser.fullName}"></span></p>
+            <h1>Cast your vote with confidence.</h1>
+            <p class="muted">Your ballot is recorded with a hashed audit reference and one-vote-per-election validation.</p>
+        </div>
+    </div>
+    <div class="cards-grid">
+        <div class="glass panel election-card" th:each="election : ${elections}">
+            <div class="card-top">
+                <h3 th:text="${election.title}">Election</h3>
+                <span class="badge" th:text="${election.status}">STATUS</span>
+            </div>
+            <p class="muted" th:text="${election.description}">Description</p>
+            <div class="card-actions">
+                <a class="primary-btn" th:href="@{'/vote/election/' + ${election.id}}">Open Ballot</a>
+                <a class="secondary-btn" th:href="@{'/vote/results/' + ${election.id}}">View Results</a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

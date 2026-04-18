@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vote</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-body">
+<div class="app-shell narrow">
+    <header class="topbar glass">
+        <div>
+            <p class="eyebrow">Ballot View</p>
+            <h2 th:text="${election.title}"></h2>
+        </div>
+        <a class="secondary-btn" th:href="@{/dashboard}">Back</a>
+    </header>
+
+    <section class="glass panel">
+        <p class="muted" th:text="${election.description}"></p>
+        <div th:if="${alreadyVoted}" class="alert error">You have already voted in this election.</div>
+        <div th:if="${election.status.name() != 'OPEN'}" class="alert error">This election is not open for voting.</div>
+
+        <form method="post" th:if="${!alreadyVoted and election.status.name() == 'OPEN'}" class="vote-options">
+            <label class="candidate-option" th:each="candidate : ${election.candidates}">
+                <input type="radio" name="candidateId" th:value="${candidate.id}" required>
+                <div>
+                    <strong th:text="${candidate.name}"></strong>
+                    <p th:text="${candidate.department}"></p>
+                    <small th:text="${candidate.manifesto}"></small>
+                </div>
+            </label>
+            <button class="primary-btn" type="submit">Submit Secure Vote</button>
+        </form>
+    </section>
+</div>
+</body>
+</html>

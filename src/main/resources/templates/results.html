@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-body">
+<div class="app-shell narrow">
+    <header class="topbar glass">
+        <div>
+            <p class="eyebrow">Results Board</p>
+            <h2 th:text="${election.title}"></h2>
+        </div>
+        <a class="secondary-btn" th:href="@{/dashboard}">Back</a>
+    </header>
+
+    <section class="glass panel">
+        <p class="muted">Total votes: <strong th:text="${totalVotes}"></strong></p>
+        <div class="result-bar" th:each="entry : ${results}">
+            <div class="result-label">
+                <strong th:text="${entry.key}"></strong>
+                <span th:text="${entry.value + ' votes'}"></span>
+            </div>
+            <progress th:value="${entry.value}" th:max="${totalVotes == 0 ? 1 : totalVotes}"></progress>
+        </div>
+    </section>
+</div>
+</body>
+</html>

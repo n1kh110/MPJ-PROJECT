@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Console</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-body">
+<div class="app-shell">
+    <header class="topbar glass">
+        <div>
+            <p class="eyebrow">Admin Console</p>
+            <h2>Manage Users and Elections</h2>
+        </div>
+        <div class="topbar-right">
+            <a class="secondary-btn" th:href="@{/dashboard}">Back to Dashboard</a>
+        </div>
+    </header>
+    <div th:if="${success}" class="alert success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert error" th:text="${error}"></div>
+
+    <div class="three-col">
+        <section class="glass panel">
+            <h3>Create User</h3>
+            <form method="post" th:action="@{/admin/users}" class="stack-form">
+                <input name="fullName" placeholder="Full Name" required>
+                <input name="username" placeholder="Username" required>
+                <input name="email" placeholder="Email" required>
+                <input name="password" placeholder="Password" required>
+                <select name="role">
+                    <option value="VOTER">VOTER</option>
+                    <option value="ADMIN">ADMIN</option>
+                    <option value="AUDITOR">AUDITOR</option>
+                </select>
+                <button class="primary-btn" type="submit">Add User</button>
+            </form>
+        </section>
+
+        <section class="glass panel">
+            <h3>Create Election</h3>
+            <form method="post" th:action="@{/admin/elections}" class="stack-form">
+                <input name="title" placeholder="Election title" required>
+                <textarea name="description" placeholder="Election description" rows="4"></textarea>
+                <button class="primary-btn" type="submit">Create Election</button>
+            </form>
+        </section>
+
+        <section class="glass panel">
+            <h3>Recent Audit</h3>
+            <div class="timeline compact">
+                <div class="timeline-item" th:each="log : ${auditLogs}">
+                    <strong th:text="${log.action}"></strong>
+                    <p th:text="${log.details}"></p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="two-col">
+        <section class="glass panel">
+            <h3>User Accounts</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Status</th><th>Action</th></tr></thead>
+                    <tbody>
+                    <tr th:each="user : ${users}">
+                        <td th:text="${user.fullName}"></td>
+                        <td th:text="${user.username}"></td>
+                        <td th:text="${user.role}"></td>
+                        <td th:text="${user.active ? 'Active' : 'Disabled'}"></td>
+                        <td>
+                            <form method="post" th:action="@{'/admin/users/' + ${user.id} + '/toggle'}">
+                                <button class="secondary-btn" type="submit" th:text="${user.active ? 'Disable' : 'Enable'}"></button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <section class="glass panel">
+            <h3>Elections</h3>
+            <div class="accordion" th:each="election : ${elections}">
+                <div class="accordion-head">
+                    <div>
+                        <strong th:text="${election.title}"></strong>
+                        <p th:text="${election.description}"></p>
+                    </div>
+                    <span class="badge" th:text="${election.status}"></span>
+                </div>
+                <div class="stack-form small-gap">
+                    <form method="post" th:action="@{'/admin/elections/' + ${election.id} + '/status'}" class="inline-form">
+                        <select name="status">
+                            <option value="DRAFT">DRAFT</option>
+                            <option value="OPEN">OPEN</option>
+                            <option value="CLOSED">CLOSED</option>
+                        </select>
+                        <button class="secondary-btn" type="submit">Update Status</button>
+                    </form>
+                    <form method="post" th:action="@{'/admin/elections/' + ${election.id} + '/candidate'}" class="stack-form small-gap">
+                        <input name="name" placeholder="Candidate name" required>
+                        <input name="department" placeholder="Department" required>
+                        <textarea name="manifesto" placeholder="Manifesto"></textarea>
+                        <button class="primary-btn" type="submit">Add Candidate</button>
+                    </form>
+                    <div class="candidate-list">
+                        <div class="list-item" th:each="candidate : ${election.candidates}">
+                            <div>
+                                <strong th:text="${candidate.name}"></strong>
+                                <p th:text="${candidate.department + ' • ' + candidate.manifesto}"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+</body>
+</html>
