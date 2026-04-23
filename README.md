@@ -1,3 +1,4 @@
+
 # SecureVote MVP
 
 A polished Java voting MVP built with Spring Boot, Thymeleaf, Spring Security, JPA, and H2.
@@ -109,3 +110,6 @@ For a production-grade version, you should add:
 - Add PostgreSQL persistence
 - Add charts on admin dashboard
 
+=======
+# MPJ-PROJECT
+>>>>>>> 9cd15283ed076fdd54ab3952560c54a1f09f05a2

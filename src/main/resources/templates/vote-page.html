@@ -22,16 +22,18 @@
         <div th:if="${election.status.name() != 'OPEN'}" class="alert error">This election is not open for voting.</div>
 
         <form method="post" th:if="${!alreadyVoted and election.status.name() == 'OPEN'}" class="vote-options">
-            <label class="candidate-option" th:each="candidate : ${election.candidates}">
-                <input type="radio" name="candidateId" th:value="${candidate.id}" required>
-                <div>
-                    <strong th:text="${candidate.name}"></strong>
-                    <p th:text="${candidate.department}"></p>
-                    <small th:text="${candidate.manifesto}"></small>
-                </div>
-            </label>
-            <button class="primary-btn" type="submit">Submit Secure Vote</button>
-        </form>
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+    <label class="candidate-option" th:each="candidate : ${election.candidates}">
+        <input type="radio" name="candidateId" th:value="${candidate.id}" required>
+        <div>
+            <strong th:text="${candidate.name}"></strong>
+            <p th:text="${candidate.department}"></p>
+            <small th:text="${candidate.manifesto}"></small>
+        </div>
+    </label>
+    <button class="primary-btn" type="submit">Submit Secure Vote</button>
+</form>
     </section>
 </div>
 </body>
